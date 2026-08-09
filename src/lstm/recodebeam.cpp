@@ -898,6 +898,12 @@ void RecodeBeamSearch::ContinueContext(
   for (int p = length - 1; p >= 0 && previous != nullptr; --p) {
     while (previous->duplicate || previous->code == null_char_) {
       previous = previous->prev;
+      if (previous == nullptr) {
+        break;
+      }
+    }
+    if (previous == nullptr) {
+      return;
     }
     prefix.Set(p, previous->code);
     full_code.Set(p, previous->code);
