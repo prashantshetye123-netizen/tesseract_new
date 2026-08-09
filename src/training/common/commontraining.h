@@ -91,6 +91,9 @@ using LABELEDLIST = LABELEDLISTNODE *;
 struct MERGE_CLASS_NODE {
   MERGE_CLASS_NODE(const char * label) : Label(label), Class(NewClass(MAX_NUM_PROTOS, MAX_NUM_CONFIGS)) {
   }
+  ~MERGE_CLASS_NODE() {
+    FreeClass(Class);
+  }
   std::string Label;
   int NumMerged[MAX_NUM_PROTOS];
   tesseract::CLASS_TYPE Class;
